@@ -12,7 +12,7 @@ for _path in (str(_PROJECT_ROOT), str(_SRC_DIR)):
         sys.path.insert(0, _path)
 
 from dashboard.api_client import ApiResult, ChurnApiClient  # noqa: E402
-from dashboard.components.sidebar import render_sidebar  # noqa: E402
+from dashboard.components.navbar import render_navbar  # noqa: E402
 from dashboard.config import (  # noqa: E402
     DashboardConfig,
     OverviewArtifacts,
@@ -115,17 +115,17 @@ def _load_cached_retention_artifacts(cfg: DashboardConfig) -> RetentionIntellige
 
 
 def main() -> None:
-    """Configure page, render sidebar navigation, and dispatch active view."""
+    """Configure page, render top navigation bar, and dispatch active view."""
     cfg = load_dashboard_config(_PROJECT_ROOT)
     st.set_page_config(
         page_title=cfg.title,
         layout=cfg.layout,  # type: ignore[arg-type]
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="collapsed",
     )
     _load_custom_css(_PROJECT_ROOT / "dashboard" / "assets" / "style.css")
 
     health_res = _fetch_health_status(cfg)
-    selected_nav = render_sidebar(cfg, health_res)
+    selected_nav = render_navbar(cfg, health_res)
 
     if selected_nav.key == "overview":
         model_info_res = _fetch_model_info(cfg, health_res)

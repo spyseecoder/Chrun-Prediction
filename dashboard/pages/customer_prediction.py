@@ -338,7 +338,7 @@ def render_customer_prediction(
             st.markdown("**Prediction Interpretation**")
             st.write(_interpret_prediction(prob, pred_cls, risk_cat, applied_t))
             st.info(
-                "Navigate to **Explainability** in the sidebar to inspect the TreeSHAP feature contributions "
+                "Navigate to **Explainability** in the top navigation bar to inspect the TreeSHAP feature contributions "
                 "for this exact customer prediction without re-entering any inputs."
             )
             st.markdown("</div>", unsafe_allow_html=True)

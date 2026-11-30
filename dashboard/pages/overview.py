@@ -56,13 +56,14 @@ def render_overview(
     if health_res.ok and health_res.data and model_info_res.ok and model_info_res.data:
         h = health_res.data
         m = model_info_res.data
-        c1, c2, c3, c4, c5, c6 = st.columns(6)
+        c1, c2, c3 = st.columns(3)
         with c1:
             render_kpi_card("API Status", str(h.get("api_status", "unknown")).upper(), f"Service: {h.get('service_status')}", "#16A34A")
         with c2:
             render_kpi_card("Model Loaded", "Yes" if h.get("model_loaded") else "No", f"Artifact: {m.get('artifact_id', 'n/a')}", "#16A34A")
         with c3:
             render_kpi_card("Model Type", str(m.get("model_type", "n/a")), f"Base: {m.get('model_name', 'n/a')}", "#1D4ED8")
+        c4, c5, c6 = st.columns(3)
         with c4:
             render_kpi_card("Calibration", str(m.get("calibration_method", "n/a")).capitalize(), "Leakage-safe CV calibration", "#1D4ED8")
         with c5:
@@ -73,7 +74,7 @@ def render_overview(
         st.info(
             "Live API status and model metadata are currently unavailable. Start FastAPI with "
             "`source venv/bin/activate && python -m uvicorn api.main:app --host 127.0.0.1 --port 8000` "
-            "and click **Refresh API Status** in the sidebar."
+            "and click **Refresh API Status** in the top navigation bar."
         )
 
     # C. Performance KPIs (Static Final Holdout Test Artifacts)
@@ -91,13 +92,14 @@ def render_overview(
     st.caption(
         "Source: frozen holdout test evaluation (`20%` stratified split, `n = 1,409`, never used during training, tuning, calibration, or threshold selection)."
     )
-    k1, k2, k3, k4, k5, k6 = st.columns(6)
+    k1, k2, k3 = st.columns(3)
     with k1:
         render_kpi_card("ROC-AUC", f"{artifacts.roc_auc:.4f}", "Holdout test discrimination", "#1E3A8A")
     with k2:
         render_kpi_card("Average Precision", f"{artifacts.pr_auc:.4f}", "Holdout PR-AUC", "#1E3A8A")
     with k3:
         render_kpi_card(f"F1 @ {artifacts.primary_threshold:.2f}", f"{artifacts.f1_at_primary:.4f}", "Primary threshold F1", "#2563EB")
+    k4, k5, k6 = st.columns(3)
     with k4:
         render_kpi_card(f"Recall @ {artifacts.primary_threshold:.2f}", f"{artifacts.recall_at_primary:.4f}", "Churner capture rate", "#D97706")
     with k5:

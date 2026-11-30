@@ -1,37 +1,261 @@
-/* Custom theme for Customer Churn Prediction & Retention Intelligence */
+/* Custom high-contrast theme for Customer Churn Prediction & Retention Intelligence */
 
-.stApp {
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
     background-color: #F8FAFC;
     color: #0F172A;
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Dark navy/charcoal sidebar */
-section[data-testid="stSidebar"] {
-    background-color: #0F172A;
-    border-right: 1px solid #1E293B;
+header[data-testid="stHeader"] {
+    background-color: transparent;
+    color: #0F172A;
+    height: 2.25rem;
 }
 
-section[data-testid="stSidebar"] * {
+[data-testid="stMainBlockContainer"] {
+    padding-top: 1.25rem;
+    padding-bottom: 2.5rem;
+}
+
+/* Main workspace typography & form clarity */
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3,
+[data-testid="stMain"] p,
+[data-testid="stMain"] label,
+[data-testid="stMain"] li,
+[data-testid="stMain"] [data-testid="stCaptionContainer"],
+[data-testid="stMain"] [data-testid="stWidgetLabel"] {
+    color: #0F172A;
+}
+
+[data-testid="stMain"] [data-testid="stCaptionContainer"] p {
+    color: #475569;
+}
+
+[data-testid="stMain"] [data-testid="stForm"] {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 1.25rem;
+}
+
+[data-testid="stMain"] [data-testid="stExpander"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+}
+
+[data-testid="stMain"] button[data-baseweb="tab"] {
+    color: #334155;
+    font-weight: 600;
+}
+
+[data-testid="stMain"] button[data-baseweb="tab"][aria-selected="true"] {
+    color: #1D4ED8;
+}
+
+/* Bespoke Top Navigation Bar (.st-key-top_navbar) */
+[data-testid="stMain"] .st-key-top_navbar {
+    background: linear-gradient(135deg, #0B1324 0%, #111C33 55%, #162440 100%);
+    border: 1px solid #243452;
+    border-radius: 14px;
+    padding: 0.95rem 1.25rem 0.80rem 1.25rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.40);
+}
+
+[data-testid="stMain"] .st-key-top_navbar p,
+[data-testid="stMain"] .st-key-top_navbar label,
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stMarkdownContainer"] {
     color: #E2E8F0;
 }
 
-section[data-testid="stSidebar"] .stRadio label {
-    padding: 0.35rem 0.45rem;
-    border-radius: 6px;
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
 }
 
-section[data-testid="stSidebar"] .stButton > button {
-    background-color: #1E293B;
+.nav-brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
+    color: #FFFFFF;
+    font-size: 0.98rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.nav-brand-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #F8FAFC;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+}
+
+.nav-env-tag {
+    font-size: 0.70rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #93C5FD;
+    background: rgba(37, 99, 235, 0.16);
+    border: 1px solid rgba(96, 165, 250, 0.30);
+    border-radius: 999px;
+    padding: 0.14rem 0.55rem;
+}
+
+.nav-brand-sub {
+    font-size: 0.80rem;
+    color: #94A3B8;
+    margin-top: 0.15rem;
+}
+
+.nav-telemetry {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+}
+
+.nav-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #CBD5E1;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid #334155;
+}
+
+[data-testid="stMain"] .st-key-top_navbar .stButton > button {
+    background: rgba(30, 41, 59, 0.90);
     color: #F8FAFC;
     border: 1px solid #334155;
-    border-radius: 6px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.42rem 0.85rem;
+    min-height: 2.25rem;
+    transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+[data-testid="stMain"] .st-key-top_navbar .stButton > button p {
+    color: #F8FAFC;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+[data-testid="stMain"] .st-key-top_navbar .stButton > button:hover {
+    background: #243452;
+    border-color: #60A5FA;
+}
+
+.nav-divider {
+    height: 1px;
+    background: rgba(148, 163, 184, 0.16);
+    margin: 0.65rem 0 0.60rem 0;
+}
+
+/* Transform horizontal radio inside top navbar into sleek tab pills */
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadio"] {
     width: 100%;
 }
 
-section[data-testid="stSidebar"] .stButton > button:hover {
-    background-color: #334155;
-    border-color: #475569;
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadio"] input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioGroup"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(15, 23, 42, 0.60);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 10px;
+    padding: 0.30rem;
+    width: 100%;
+}
+
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioGroup"] > div {
+    flex: 1 1 auto;
+}
+
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioOption"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.48rem 0.90rem;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioOption"] > div {
+    justify-content: center;
+    gap: 0;
+}
+
+/* Hide decorative circular radio indicator while preserving label text */
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioOption"] > div > div:first-child {
+    display: none;
+}
+
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioOption"] [data-testid="stMarkdownContainer"] p {
+    color: #CBD5E1;
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 0;
+    white-space: nowrap;
+}
+
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioOption"]:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(148, 163, 184, 0.22);
+}
+
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioOption"]:hover [data-testid="stMarkdownContainer"] p {
+    color: #FFFFFF;
+}
+
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioGroup"] > div[data-selected] [data-testid="stRadioOption"],
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioOption"][data-selected],
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioOption"]:has(input:checked),
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioGroup"] > div:has(input:checked) [data-testid="stRadioOption"] {
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    border: 1px solid rgba(96, 165, 250, 0.48);
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioGroup"] > div[data-selected] [data-testid="stRadioOption"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioOption"][data-selected] [data-testid="stMarkdownContainer"] p,
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioOption"]:has(input:checked) [data-testid="stMarkdownContainer"] p,
+[data-testid="stMain"] .st-key-top_navbar [data-testid="stRadioGroup"] > div:has(input:checked) [data-testid="stRadioOption"] [data-testid="stMarkdownContainer"] p {
+    color: #FFFFFF;
+    font-weight: 600;
 }
 
 /* Header & Cards */
@@ -41,7 +265,7 @@ section[data-testid="stSidebar"] .stButton > button:hover {
     border-radius: 10px;
     padding: 1.25rem 1.5rem;
     margin-bottom: 1.1rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
 .dash-title {
@@ -62,23 +286,23 @@ section[data-testid="stSidebar"] .stButton > button:hover {
     border: 1px solid #E2E8F0;
     border-top: 3px solid #1D4ED8;
     border-radius: 8px;
-    padding: 0.95rem 1.1rem;
+    padding: 0.95rem 1.05rem;
     margin-bottom: 0.65rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
     height: 100%;
 }
 
 .kpi-label {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #64748B;
+    color: #475569;
     margin-bottom: 0.35rem;
 }
 
 .kpi-value {
-    font-size: 1.45rem;
+    font-size: 1.38rem;
     font-weight: 700;
     color: #0F172A;
     line-height: 1.25;
@@ -88,37 +312,47 @@ section[data-testid="stSidebar"] .stButton > button:hover {
 
 .kpi-caption {
     font-size: 0.78rem;
-    color: #64748B;
+    color: #475569;
     margin-top: 0.3rem;
 }
 
+/* Status Pills — high-contrast text protected inside both main panel and dark top navbar */
 .status-pill {
     display: inline-block;
-    padding: 0.25rem 0.65rem;
+    padding: 0.28rem 0.72rem;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.80rem;
     font-weight: 600;
+    line-height: 1.25;
 }
 
-.status-ok {
+.status-ok,
+.st-key-top_navbar .status-ok,
+section[data-testid="stSidebar"] .status-ok {
     background-color: #DCFCE7;
     color: #166534;
     border: 1px solid #86EFAC;
 }
 
-.status-warn {
+.status-warn,
+.st-key-top_navbar .status-warn,
+section[data-testid="stSidebar"] .status-warn {
     background-color: #FEF3C7;
     color: #92400E;
     border: 1px solid #FDE68A;
 }
 
-.status-err {
+.status-err,
+.st-key-top_navbar .status-err,
+section[data-testid="stSidebar"] .status-err {
     background-color: #FEE2E2;
     color: #991B1B;
     border: 1px solid #FCA5A5;
 }
 
-.status-info {
+.status-info,
+.st-key-top_navbar .status-info,
+section[data-testid="stSidebar"] .status-info {
     background-color: #DBEAFE;
     color: #1E40AF;
     border: 1px solid #93C5FD;
@@ -128,9 +362,9 @@ section[data-testid="stSidebar"] .stButton > button:hover {
     font-size: 1.12rem;
     font-weight: 650;
     color: #0F172A;
-    margin: 1.1rem 0 0.6rem 0;
+    margin: 1.15rem 0 0.65rem 0;
     padding-bottom: 0.3rem;
-    border-bottom: 1px solid #E2E8F0;
+    border-bottom: 1px solid #CBD5E1;
 }
 
 .info-panel {
@@ -138,4 +372,5 @@ section[data-testid="stSidebar"] .stButton > button:hover {
     border: 1px solid #E2E8F0;
     border-radius: 8px;
     padding: 1rem 1.2rem;
+    color: #0F172A;
 }
