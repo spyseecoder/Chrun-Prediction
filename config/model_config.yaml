@@ -1,0 +1,289 @@
+# Model configuration for Customer Churn Prediction & Retention Intelligence
+
+modeling:
+  random_state: 42
+  test_size: 0.2
+  validation_strategy: stratified_kfold
+  cv_folds: 5
+  cv_shuffle: true
+
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - roc_auc
+    - pr_auc
+    - balanced_accuracy
+  primary_ranking_metric: pr_auc
+  summary_csv: baseline_cv_summary.csv
+  folds_csv: baseline_cv_folds.csv
+  experiment_json: baseline_experiments.json
+
+baseline_models:
+  dummy_most_frequent:
+    class_name: DummyClassifier
+    category: baseline
+    scale_numerical: false
+    params:
+      strategy: most_frequent
+
+  logistic_regression:
+    class_name: LogisticRegression
+    category: baseline
+    scale_numerical: true
+    params:
+      max_iter: 1000
+      random_state: 42
+
+  decision_tree:
+    class_name: DecisionTreeClassifier
+    category: baseline
+    scale_numerical: false
+    params:
+      random_state: 42
+
+  random_forest:
+    class_name: RandomForestClassifier
+    category: baseline
+    scale_numerical: false
+    params:
+      n_estimators: 100
+      random_state: 42
+      n_jobs: -1
+
+  xgboost:
+    class_name: XGBClassifier
+    category: baseline
+    scale_numerical: false
+    params:
+      n_estimators: 100
+      eval_metric: logloss
+      random_state: 42
+      n_jobs: -1
+
+  logistic_regression_balanced:
+    class_name: LogisticRegression
+    category: class_weighted
+    scale_numerical: true
+    params:
+      max_iter: 1000
+      class_weight: balanced
+      random_state: 42
+
+  random_forest_balanced:
+    class_name: RandomForestClassifier
+    category: class_weighted
+    scale_numerical: false
+    params:
+      n_estimators: 100
+      class_weight: balanced
+      random_state: 42
+      n_jobs: -1
+
+tuning:
+  method: RandomizedSearchCV
+  scoring: average_precision
+  n_iter: 30
+  n_jobs: -1
+  random_state: 42
+  search_results_csv: tuning_search_results.csv
+  optimized_summary_csv: optimized_cv_summary.csv
+  comparison_csv: baseline_vs_optimized_comparison.csv
+  optimized_json: optimized_experiments.json
+  models:
+    logistic_regression:
+      base_model: logistic_regression
+      fixed_params:
+        max_iter: 2000
+        random_state: 42
+      param_distributions:
+        - classifier__solver: ["lbfgs"]
+          classifier__l1_ratio: [0.0]
+          classifier__class_weight: [null]
+          classifier__C: [0.001, 0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0, 50.0]
+        - classifier__solver: ["liblinear"]
+          classifier__l1_ratio: [0.0, 1.0]
+          classifier__class_weight: [null]
+          classifier__C: [0.001, 0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0, 50.0]
+        - classifier__solver: ["saga"]
+          classifier__l1_ratio: [0.0, 0.25, 0.5, 0.75, 1.0]
+          classifier__class_weight: [null]
+          classifier__C: [0.001, 0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0]
+
+    logistic_regression_balanced:
+      base_model: logistic_regression_balanced
+      fixed_params:
+        max_iter: 2000
+        random_state: 42
+      param_distributions:
+        - classifier__solver: ["lbfgs"]
+          classifier__l1_ratio: [0.0]
+          classifier__class_weight: ["balanced"]
+          classifier__C: [0.001, 0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0, 50.0]
+        - classifier__solver: ["liblinear"]
+          classifier__l1_ratio: [0.0, 1.0]
+          classifier__class_weight: ["balanced"]
+          classifier__C: [0.001, 0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0, 50.0]
+        - classifier__solver: ["saga"]
+          classifier__l1_ratio: [0.0, 0.25, 0.5, 0.75, 1.0]
+          classifier__class_weight: ["balanced"]
+          classifier__C: [0.001, 0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0]
+
+    random_forest:
+      base_model: random_forest
+      fixed_params:
+        random_state: 42
+        n_jobs: 1
+      param_distributions:
+        classifier__n_estimators: [100, 200, 300, 500]
+        classifier__max_depth: [null, 6, 8, 10, 12, 16, 20]
+        classifier__min_samples_split: [2, 5, 10, 20]
+        classifier__min_samples_leaf: [1, 2, 4, 8, 12]
+        classifier__max_features: ["sqrt", "log2", 0.3, 0.5, 0.7]
+        classifier__class_weight: [null]
+
+    random_forest_balanced:
+      base_model: random_forest_balanced
+      fixed_params:
+        random_state: 42
+        n_jobs: 1
+      param_distributions:
+        classifier__n_estimators: [100, 200, 300, 500]
+        classifier__max_depth: [null, 6, 8, 10, 12, 16, 20]
+        classifier__min_samples_split: [2, 5, 10, 20]
+        classifier__min_samples_leaf: [1, 2, 4, 8, 12]
+        classifier__max_features: ["sqrt", "log2", 0.3, 0.5, 0.7]
+        classifier__class_weight: ["balanced", "balanced_subsample"]
+
+    xgboost:
+      base_model: xgboost
+      fixed_params:
+        eval_metric: logloss
+        random_state: 42
+        n_jobs: 1
+      param_distributions:
+        classifier__n_estimators: [100, 200, 300, 500]
+        classifier__max_depth: [2, 3, 4, 5, 6, 8]
+        classifier__learning_rate: [0.01, 0.03, 0.05, 0.1, 0.15, 0.2]
+        classifier__subsample: [0.6, 0.7, 0.8, 0.9, 1.0]
+        classifier__colsample_bytree: [0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+        classifier__min_child_weight: [1, 3, 5, 7, 10]
+        classifier__reg_alpha: [0.0, 0.01, 0.1, 0.5, 1.0, 5.0]
+        classifier__reg_lambda: [0.5, 1.0, 2.0, 5.0, 10.0]
+        classifier__scale_pos_weight: [1.0, 2.0, 2.77, 3.5]
+
+threshold_optimization:
+  candidate_models:
+    - xgboost
+    - random_forest
+    - random_forest_balanced
+    - logistic_regression
+  outer_cv_folds: 5
+  inner_cv_folds: 5
+  cv_shuffle: true
+  random_state: 42
+  default_threshold: 0.50
+  threshold_grid:
+    start: 0.10
+    stop: 0.90
+    step: 0.01
+  calibration:
+    methods:
+      - sigmoid
+      - isotonic
+    cv_folds: 5
+    n_bins: 10
+  hypothetical_cost_scenarios:
+    symmetric_baseline_hypothetical:
+      description: "Hypothetical equal misclassification cost (FP=1.0, FN=1.0, TP=0.0)"
+      fp_cost: 1.0
+      fn_cost: 1.0
+      tp_cost: 0.0
+    moderate_asymmetry_hypothetical:
+      description: "Hypothetical 3:1 FN-to-FP ratio with 0.5 retention offer cost"
+      fp_cost: 1.0
+      fn_cost: 3.0
+      tp_cost: 0.5
+    high_churn_loss_hypothetical:
+      description: "Hypothetical 5:1 FN-to-FP ratio with 0.5 retention offer cost"
+      fp_cost: 1.0
+      fn_cost: 5.0
+      tp_cost: 0.5
+    constrained_budget_hypothetical:
+      description: "Hypothetical high outreach cost (FP=2.0, FN=3.0, TP=1.0)"
+      fp_cost: 2.0
+      fn_cost: 3.0
+      tp_cost: 1.0
+  outputs:
+    nested_cv_folds_csv: nested_cv_outer_folds.csv
+    nested_cv_summary_csv: nested_cv_summary.csv
+    oof_predictions_csv: oof_predictions.csv
+    threshold_sweep_csv: threshold_sweep_metrics.csv
+    optimal_thresholds_csv: optimal_thresholds_by_criterion.csv
+    cost_sensitivity_csv: business_cost_sensitivity.csv
+    calibration_csv: calibration_comparison.csv
+    selection_json: model_selection_summary.json
+    selected_model_filename: selected_model.joblib
+    selected_config_filename: selected_model_config.json
+
+final_evaluation:
+  thresholds:
+    - 0.50
+    - 0.31
+    - 0.26
+  primary_threshold: 0.31
+  secondary_threshold: 0.26
+  default_threshold: 0.50
+  bootstrap_iterations: 2000
+  confidence_level: 0.95
+  random_state: 42
+  results_subdir: final_test_results
+  outputs:
+    metrics_csv: test_metrics_by_threshold.csv
+    predictions_csv: test_predictions.csv
+    confusion_matrices_csv: test_confusion_matrices.csv
+    calibration_csv: test_calibration_comparison.csv
+    generalization_csv: generalization_comparison.csv
+    confidence_intervals_csv: test_confidence_intervals.csv
+    summary_json: final_evaluation_summary.json
+
+explainability:
+  method: shap
+  decision_threshold: 0.31
+  risk_tiers:
+    high_min: 0.60
+    moderate_min: 0.31
+  num_dependence_features: 4
+  top_customer_drivers: 8
+  anonymized_id_prefix: "CUST_"
+  results_subdir: explainability
+  outputs:
+    global_encoded_csv: shap_global_importance_encoded.csv
+    global_aggregated_csv: shap_global_importance_aggregated.csv
+    cohort_summary_csv: customer_cohort_summary.csv
+    retention_segments_csv: retention_segment_analysis.csv
+    representative_customers_csv: representative_customer_explanations.csv
+    explainability_summary_json: explainability_summary.json
+
+serving:
+  model_filename: selected_model.joblib
+  model_config_filename: selected_model_config.json
+  default_threshold: 0.31
+  allowed_thresholds:
+    - 0.31
+    - 0.50
+    - 0.26
+  risk_categories:
+    high_min: 0.60
+    moderate_min: 0.31
+    labels:
+      high: High
+      moderate: Moderate
+      low: Low
+  max_batch_size: 1000
+  max_request_body_bytes: 1048576
+  explain_top_k_default: 8
+  explain_top_k_max: 19
+  log_filename: api.log

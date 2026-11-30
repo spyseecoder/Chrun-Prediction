@@ -1,0 +1,19 @@
+segment,customer_count,predicted_churn_count,predicted_churn_rate_pct,actual_churn_count,actual_churn_rate_pct,mean_pred_prob,key_shap_feature,mean_feature_shap_log_odds
+Composite: Month-to-month + Fiber optic,421,379,90.02,222,52.73,0.5549,Contract,0.6191
+Composite: Fiber optic + No OnlineSecurity + No TechSupport,354,299,84.46,194,54.8,0.5534,OnlineSecurity,0.1673
+Composite: Month-to-month + Tenure <= 12 mo,400,320,80.0,210,52.5,0.52,tenure,0.3484
+Tenure: 0-12 months,449,321,71.49,215,47.88,0.471,tenure,0.3288
+Contract: Month-to-month,773,531,68.69,329,42.56,0.431,Contract,0.5871
+Payment: Electronic check,474,320,67.51,206,43.46,0.4462,PaymentMethod,0.1772
+Internet: Fiber optic,613,390,63.62,252,41.11,0.4257,InternetService,0.2024
+OnlineSecurity: No,701,443,63.2,288,41.08,0.419,OnlineSecurity,0.1696
+TechSupport: No,702,441,62.82,289,41.17,0.4169,TechSupport,0.1098
+Tenure: 13-24 months,206,100,48.54,60,29.13,0.2986,tenure,-0.1325
+MonthlyCharges: Top Tercile (>= 83.4),471,227,48.2,148,31.42,0.3383,MonthlyCharges,0.1858
+Internet: DSL,484,119,24.59,97,20.04,0.191,InternetService,-0.229
+Payment: Automatic (Bank/Card),609,127,20.85,108,17.73,0.1658,PaymentMethod,-0.1213
+TechSupport: Yes,395,68,17.22,60,15.19,0.1538,TechSupport,-0.1837
+OnlineSecurity: Yes,396,66,16.67,61,15.4,0.1507,OnlineSecurity,-0.2426
+Tenure: 25-72 months,754,121,16.05,99,13.13,0.1372,tenure,-0.366
+Contract: One year,300,11,3.67,36,12.0,0.1063,Contract,-0.7353
+Contract: Two year,336,0,0.0,9,2.68,0.0339,Contract,-1.376

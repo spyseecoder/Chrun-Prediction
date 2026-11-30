@@ -1,0 +1,8 @@
+grouping,cohort,count,share_pct,actual_churn_count,actual_churn_rate_pct,mean_pred_prob,median_tenure,median_monthly_charges
+risk_tier,high_risk,167,11.85,125,74.85,0.7619,3.0,79.9
+risk_tier,moderate_risk,375,26.61,171,45.6,0.4497,13.0,76.1
+risk_tier,low_risk,867,61.53,78,9.0,0.0929,47.0,59.5
+outcome_group,TP,296,21.01,296,100.0,0.5939,4.0,77.75
+outcome_group,FP,246,17.46,0,0.0,0.4882,11.0,78.75
+outcome_group,TN,789,56.0,0,0.0,0.0868,48.0,58.55
+outcome_group,FN,78,5.54,78,100.0,0.1549,33.0,66.38

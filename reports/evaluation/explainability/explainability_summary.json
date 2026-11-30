@@ -1,0 +1,114 @@
+{
+  "generated_at_utc": "2026-11-30T05:38:07.046805+00:00",
+  "selected_model_sha256": "89eb05361fa18c5fa19663b26c5dca937719e9a6de4b32a9cfc407f99417860f",
+  "raw_dataset_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "test_records_explained": 1409,
+  "encoded_feature_count": 45,
+  "original_feature_count": 19,
+  "ensemble_base_log_odds": 0.045846,
+  "max_shap_additivity_error": 3.4188851714134216e-06,
+  "decision_threshold": 0.31,
+  "calibration_note": "SHAP TreeExplainer explains the raw log-odds output of the 5-fold XGBClassifier ensemble prior to isotonic probability calibration; values are not direct calibrated probability deltas.",
+  "top_10_aggregated_features": [
+    {
+      "rank": 1,
+      "feature": "Contract",
+      "mean_abs_shap": 0.8067712945658699,
+      "std_abs_shap": 0.34293849351162786,
+      "mean_shap": -0.16256821039929256,
+      "min_shap": -2.0133024603128433,
+      "max_shap": 0.7964931033551693,
+      "value_shap_corr": NaN
+    },
+    {
+      "rank": 2,
+      "feature": "tenure",
+      "mean_abs_shap": 0.32256785346354727,
+      "std_abs_shap": 0.1823891596544412,
+      "mean_shap": -0.1104342313150884,
+      "min_shap": -0.9134089231491089,
+      "max_shap": 0.698469340801239,
+      "value_shap_corr": NaN
+    },
+    {
+      "rank": 3,
+      "feature": "MonthlyCharges",
+      "mean_abs_shap": 0.2436551820785031,
+      "std_abs_shap": 0.1408136830839228,
+      "mean_shap": -0.10236590230391758,
+      "min_shap": -0.5110877215862274,
+      "max_shap": 0.7909246921539307,
+      "value_shap_corr": NaN
+    },
+    {
+      "rank": 4,
+      "feature": "InternetService",
+      "mean_abs_shap": 0.2142250515494474,
+      "std_abs_shap": 0.08009703800129699,
+      "mean_shap": -0.03813205816505461,
+      "min_shap": -0.475055129500106,
+      "max_shap": 0.33731068764245714,
+      "value_shap_corr": NaN
+    },
+    {
+      "rank": 5,
+      "feature": "OnlineSecurity",
+      "mean_abs_shap": 0.21227918216229125,
+      "std_abs_shap": 0.063535065206987,
+      "mean_shap": -0.04356696464706951,
+      "min_shap": -0.45012808530882464,
+      "max_shap": 0.35660266667837276,
+      "value_shap_corr": NaN
+    },
+    {
+      "rank": 6,
+      "feature": "PaymentMethod",
+      "mean_abs_shap": 0.14672701464369825,
+      "std_abs_shap": 0.04726208574025433,
+      "mean_shap": -0.027525330595558218,
+      "min_shap": -0.28307579056126997,
+      "max_shap": 0.32334811805631036,
+      "value_shap_corr": NaN
+    },
+    {
+      "rank": 7,
+      "feature": "TechSupport",
+      "mean_abs_shap": 0.14551978208342384,
+      "std_abs_shap": 0.052644453144889976,
+      "mean_shap": -0.03613846993958818,
+      "min_shap": -0.36545482855290173,
+      "max_shap": 0.1900642315740697,
+      "value_shap_corr": NaN
+    },
+    {
+      "rank": 8,
+      "feature": "TotalCharges",
+      "mean_abs_shap": 0.12148385270841743,
+      "std_abs_shap": 0.086614110388514,
+      "mean_shap": -0.0659801964470925,
+      "min_shap": -0.3393158853054047,
+      "max_shap": 0.42230496406555174,
+      "value_shap_corr": NaN
+    },
+    {
+      "rank": 9,
+      "feature": "PaperlessBilling",
+      "mean_abs_shap": 0.09270497025908557,
+      "std_abs_shap": 0.05284658720775044,
+      "mean_shap": -0.016245784649549077,
+      "min_shap": -0.32838099598884585,
+      "max_shap": 0.12369031459093094,
+      "value_shap_corr": NaN
+    },
+    {
+      "rank": 10,
+      "feature": "MultipleLines",
+      "mean_abs_shap": 0.06917947500045585,
+      "std_abs_shap": 0.03178870258658666,
+      "mean_shap": -0.006901825298340274,
+      "min_shap": -0.2092816077172756,
+      "max_shap": 0.1431251246482134,
+      "value_shap_corr": NaN
+    }
+  ]
+}

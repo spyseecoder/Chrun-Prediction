@@ -1,0 +1,28 @@
+Customer Churn Prediction & Retention Intelligence
+============================================================
+
+Software License Notice
+-----------------------
+The source code, API service, Streamlit dashboard, tests, notebooks, and
+original documentation in this repository are licensed under the MIT License
+(see the root `LICENSE` file).
+
+Third-Party Dataset Attribution Notice
+--------------------------------------
+The raw sample dataset included at:
+  `data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv`
+  SHA-256: `16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91`
+
+originates from the upstream sample repository owned by IBM:
+  Upstream Owner: IBM
+  Upstream Repository: https://github.com/IBM/telco-customer-churn-on-icp4d
+  Upstream File: `data/Telco-Customer-Churn.csv`
+  Upstream Repository License: Apache License, Version 2.0 (repository-level)
+  License Text: https://www.apache.org/licenses/LICENSE-2.0
+
+No separate dataset-specific license is explicitly documented in the upstream
+repository; the upstream repository itself is licensed under the Apache
+License, Version 2.0 (Copyright IBM). No ownership is claimed over IBM's
+dataset, and the CSV file is preserved unmodified with upstream copyright and
+Apache License 2.0 repository-level notices retained alongside the project's
+MIT software license.

@@ -1,0 +1,70 @@
+# Virtual environment
+venv/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Entire logs directory (application & execution logs, including .gitkeep files)
+logs/
+
+# Internal-only agent instructions and prompts
+AGENTS.md
+prompts/
+
+# Generated model binaries (preserve placeholder & non-binary selection config)
+models/*
+!models/.gitkeep
+!models/selected_model_config.json
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.onnx
+*.ubj
+*.model
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+Desktop.ini
+._*
+
+# Interim and derived datasets (preserve raw dataset under upstream notice and non-log placeholders)
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Raw customer-level prediction dumps and representative customer records
+reports/evaluation/oof_predictions.csv
+reports/evaluation/final_test_results/test_predictions.csv
+reports/evaluation/explainability/representative_customer_explanations.csv

@@ -1,0 +1,8 @@
+stage,n_samples,roc_auc,pr_auc,accuracy,precision,recall,f1,balanced_accuracy,brier_score
+Baseline 5-Fold CV (t=0.50),5634,0.8246,0.6288,0.7843,0.6121,0.5151,0.559,0.6983,
+Optimized 5-Fold CV (t=0.50),5634,0.848,0.6699,0.7636,0.5379,0.7766,0.6354,0.7677,
+Nested 5x5 CV Uncalibrated (t=0.50),5634,0.8496,0.6712,0.7797,0.5758,0.7077,0.6271,0.7567,0.1466
+"Nested OOF Calibrated (isotonic, t=0.50)",5634,0.8495,0.6682,0.8064,0.6669,0.5398,0.5967,0.7212,0.13298
+"Nested OOF Calibrated (isotonic, t=0.31)",5634,0.8495,0.6682,0.7741,0.5543,0.7585,0.6405,0.7691,0.13298
+"Final Unseen Test (isotonic, t=0.50)",1409,0.8481,0.6613,0.8006,0.6486,0.5428,0.591,0.7183,0.135
+"Final Unseen Test (isotonic, t=0.31)",1409,0.8481,0.6613,0.77,0.5461,0.7914,0.6463,0.7769,0.135

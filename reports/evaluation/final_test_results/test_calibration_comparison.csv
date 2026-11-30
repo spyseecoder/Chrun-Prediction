@@ -1,0 +1,3 @@
+evaluation_split,model_name,calibration_method,brier_score,log_loss,ece,mce,roc_auc,pr_auc
+"OOF (Nested CV, n=5,634)",xgboost,isotonic,0.13298,0.41083,0.009,0.06338,0.84947,0.66818
+"Held-Out Test (n=1,409)",xgboost,isotonic,0.135,0.41428,0.02804,0.08611,0.84805,0.66126

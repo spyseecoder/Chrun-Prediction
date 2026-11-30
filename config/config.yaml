@@ -1,0 +1,84 @@
+# Project-wide configuration for Customer Churn Prediction & Retention Intelligence
+
+project:
+  name: customer-churn-prediction
+  version: "0.1.0"
+  random_state: 42
+
+paths:
+  data_raw: data/raw
+  data_interim: data/interim
+  data_processed: data/processed
+  models_dir: models
+  reports_dir: reports
+  figures_dir: reports/figures
+  evaluation_dir: reports/evaluation
+  application_logs_dir: logs/application
+  execution_logs_dir: logs/execution
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+data:
+  raw_filename: WA_Fn-UseC_-Telco-Customer-Churn.csv
+  id_column: customerID
+  target_column: Churn
+  target_mapping:
+    "No": 0
+    "Yes": 1
+  numeric_string_columns:
+    - TotalCharges
+  tenure_column: tenure
+  zero_tenure_fill_column: TotalCharges
+  expected_columns:
+    - customerID
+    - gender
+    - SeniorCitizen
+    - Partner
+    - Dependents
+    - tenure
+    - PhoneService
+    - MultipleLines
+    - InternetService
+    - OnlineSecurity
+    - OnlineBackup
+    - DeviceProtection
+    - TechSupport
+    - StreamingTV
+    - StreamingMovies
+    - Contract
+    - PaperlessBilling
+    - PaymentMethod
+    - MonthlyCharges
+    - TotalCharges
+    - Churn
+
+splitting:
+  test_size: 0.2
+  random_state: 42
+  stratify: true
+
+preprocessing:
+  numeric_imputer_strategy: median
+  categorical_imputer_strategy: most_frequent
+  encoder_handle_unknown: ignore
+  pipeline_filename: preprocessing_pipeline.joblib
+
+processed_files:
+  X_train: X_train.csv
+  X_test: X_test.csv
+  y_train: y_train.csv
+  y_test: y_test.csv
+  train_ids: train_ids.csv
+  test_ids: test_ids.csv
+
+dashboard:
+  title: "Customer Churn Prediction & Retention Intelligence"
+  layout: wide
+  api_base_url: "http://127.0.0.1:8000"
+  request_timeout_sec: 15.0
+  explain_timeout_sec: 30.0
+  health_cache_ttl_sec: 15
+  max_upload_bytes: 5242880
+  max_upload_rows: 10000

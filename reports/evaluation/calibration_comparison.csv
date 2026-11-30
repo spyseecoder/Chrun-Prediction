@@ -1,0 +1,13 @@
+model_name,calibration_method,brier_score,log_loss,ece,mce,roc_auc,pr_auc
+xgboost,isotonic,0.13298,0.41083,0.009,0.06338,0.84947,0.66818
+xgboost,sigmoid,0.13427,0.41675,0.01992,0.05189,0.84719,0.66179
+random_forest_balanced,isotonic,0.13432,0.4196,0.01664,0.08067,0.84685,0.65881
+random_forest,isotonic,0.13447,0.42572,0.01303,0.04514,0.84653,0.65837
+random_forest,uncalibrated,0.13458,0.41485,0.01508,0.11893,0.84663,0.65811
+random_forest_balanced,sigmoid,0.13491,0.41668,0.01569,0.1104,0.84681,0.66005
+logistic_regression,uncalibrated,0.13517,0.41693,0.01004,0.15296,0.84522,0.65892
+logistic_regression,sigmoid,0.1352,0.41692,0.01016,0.15234,0.84517,0.65842
+random_forest,sigmoid,0.13539,0.42055,0.03019,0.07621,0.8469,0.6586
+logistic_regression,isotonic,0.13552,0.42383,0.00818,0.04428,0.8436,0.65625
+xgboost,uncalibrated,0.14657,0.44393,0.08478,0.18885,0.84319,0.65948
+random_forest_balanced,uncalibrated,0.15805,0.4733,0.13088,0.22931,0.84609,0.65888
